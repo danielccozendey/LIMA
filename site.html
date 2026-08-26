@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <img src="https://miro.medium.com/1*C7Z3JYA_yScejWcK99ZfGQ.gif" width="900" height="400" />
+
+  <title>Automind Tecnologia - Site Institucional</title>
+  <meta name="description" content="Site institucional da Automind Tecnologia, empresa que cria sites e sistemas.">
+  <meta name="author" content="Automind Tecnologia">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333333;
+      background-color: #f2f2f2;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    a { color: #006ae4; }
+
+    header {
+      background-color: #004ea7;
+      color: #ffffff;
+      padding: 20px 0;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 28px; }
+
+    nav { background-color: #0d47a1; text-align: center; }
+    nav ul { margin: 0; padding: 0; list-style-type: none; }
+    nav ul li { display: inline-block; }
+    nav ul li a {
+      display: block;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 16px;
+    }
+    nav ul li a:hover { background-color: #1565c0; }
+
+    .conteudo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px 0;
+    }
+    main { flex: 2; min-width: 250px; }
+    aside { flex: 1; min-width: 220px; }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #0d47a1;
+      font-size: 20px;
+      margin-top: 0;
+      border-bottom: 2px solid #1565c0;
+      padding-bottom: 6px;
+    }
+    h3 { font-size: 17px; margin-bottom: 4px; }
+    h4 { color: #666666; font-size: 14px; margin: 0 0 4px 0; }
+
+    article {
+      background-color: #fafafa;
+      border-left: 4px solid #1565c0;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    footer {
+      background-color: #0d47a1;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 14px;
+    }
+    footer a { color: #ffffff; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== CABECALHO ===== -->
+  <header>
+    <div class="container">
+      <h1>Automind Tecnologia</h1>
+      <p>Sites e sistemas para a sua empresa</p>
+    </div>
+  </header>
+
+  <!-- ===== MENU ===== -->
+  <nav>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Servicos</a></li>
+      <li><a href="#noticias">Noticias</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="conteudo">
+
+      <!-- ===== CONTEUDO PRINCIPAL ===== -->
+      <main>
+
+        <section id="sobre">
+          <h2>Sobre a empresa</h2>
+          <p>
+            A Automind Tecnologia foi criada em 2013 e desenvolve sites e sistemas
+            para pequenas empresas. Hoje a equipe tem 25 funcionarios em Campinas.
+          </p>
+          <h3>Missao</h3>
+          <p>Criar solucoes de tecnologia simples e faceis de usar.</p>
+        </section>
+
+        <section id="servicos">
+          <h2>Nossos servicos</h2>
+
+          <h3>Criacao de sites</h3>
+          <h4>Sites que funcionam no computador e no celular</h4>
+          <p>Fazemos paginas rapidas e faceis de encontrar no Google.</p>
+
+          <h3>Sistemas web</h3>
+          <h4>Controle de vendas e estoque</h4>
+          <p>Sistemas sob medida, com acesso pela internet e backup automatico.</p>
+        </section>
+
+        <!-- ===== NOTICIAS (ARTICLE) ===== -->
+        <section id="noticias">
+          <h2>Noticias</h2>
+
+          <article>
+            <h3>Automind abre 10 novas vagas</h3>
+            <p>
+              As vagas sao para programador, designer e suporte. As inscricoes
+              podem ser feitas pelo nosso e-mail. <a href="#noticias">Leia mais</a>
+            </p>
+          </article>
+
+          <article>
+            <h3>Novo sistema de estoque</h3>
+            <p>
+              O sistema controla produtos e fornecedores em uma unica tela.
+              <a href="#noticias">Leia mais</a>
+            </p>
+          </article>
+
+          <article>
+            <h3>Curso gratuito de informatica</h3>
+            <p>
+              As aulas acontecem aos sabados na biblioteca municipal.
+              <a href="#noticias">Leia mais</a>
+            </p>
+          </article>
+        </section>
+
+        <section id="contato">
+          <h2>Contato</h2>
+          <p>
+            rua 0100100 
+            Telefone: <a href="tel:+551932000000">(19) 3200-0000</a><br>
+            E-mail: <a href="mailto:contato@automind.com.br">contato@automind.com.br</a>
+          </p>
+        </section>
+
+      </main>
+
+      <!-- ===== BARRA LATERAL ===== -->
+      <aside>
+        <section>
+          <h2>Dados rapidos</h2>
+          <ul>
+            <li>Fundacao: 2013</li>
+            <li>Funcionarios: 25</li>
+            <li>Clientes: mais de 200</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Links uteis</h2>
+          <ul>
+            <li><a href="#servicos">Ver os servicos</a></li>
+            <li><a href="#contato">Pedir orcamento</a></li>
+            <li><a href="https://www.google.com" target="_blank">Pesquisar no Google</a></li>
+          </ul>
+        </section>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ===== RODAPE ===== -->
+  <footer>
+    <div class="container">
+      <p>
+        <a href="#sobre">Sobre</a> |
+        <a href="#servicos">Servicos</a> |
+        <a href="#contato">Contato</a>
+      </p>
+      <p>&copy; 2026 Automind Tecnologia. Todos os direitos reservados.</p>
+      <img src="https://webstories.primeirapagina.com.br/a-ia-pode-te-substituir-no-mercado-de-trabalho/assets/5.jpeg" alt="Descrição da foto" width="800" height="600" />
+    </div>
+  </footer>
+
+</body>
+</html>'	|
