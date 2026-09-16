@@ -1,0 +1,42 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 200 200"
+    width="200"
+    height="200"
+    role="img"
+    aria-labelledby="tituloLogo descricaoLogo"
+>
+    <title id="tituloLogo">Logo da Conecta Soluções</title>
+
+    <desc id="descricaoLogo">
+        Símbolo azul com uma cruz amarela e um círculo verde no centro.
+    </desc>
+
+    <rect
+        width="200"
+        height="200"
+        rx="40"
+        fill="#173F5F"
+    />
+
+    <path
+        d="M50 100H150"
+        stroke="#F6D55C"
+        stroke-width="24"
+        stroke-linecap="round"
+    />
+
+    <path
+        d="M100 50V150"
+        stroke="#F6D55C"
+        stroke-width="24"
+        stroke-linecap="round"
+    />
+
+    <circle
+        cx="100"
+        cy="100"
+        r="25"
+        fill="#3CAEA3"
+    />
+</svg>
