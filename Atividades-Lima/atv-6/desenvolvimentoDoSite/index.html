@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Pesquisa de Satisfação</title>
+<style>
+  body { font-family: Arial; background: #f0f0f0; margin: 20px; }
+  form { background: white; max-width: 450px; margin: auto; padding: 20px; border: 1px solid #ccc; }
+  label { display: block; margin-top: 12px; font-weight: bold; }
+  input[type=text], input[type=email], input[type=tel], select { width: 100%; padding: 6px; }
+  .opcoes { margin-top: 6px; }
+  input[type=submit] { margin-top: 15px; padding: 8px 16px; background: #4CAF50; color: white; border: none; }
+</style>
+</head>
+<body>
+
+<form onsubmit="return validar()">
+  <h2>Pesquisa de Satisfação</h2>
+
+  <label>Nome: *</label>
+  <input type="text" id="nome">
+
+  <label>E-mail: *</label>
+  <input type="email" id="email">
+
+  <label>Telefone: *</label>
+  <input type="tel" id="telefone">
+
+  <label>Unidade Atendida: *</label>
+  <select id="unidade">
+    <option value="">Selecione...</option>
+    <option>Matriz</option>
+    <option>Filial RJ</option>
+    <option>Filial MG</option>
+    <option>Online</option>
+  </select>
+
+  <label>Avaliação Geral: *</label>
+  <div class="opcoes">
+    <input type="radio" name="avaliacao"> Ótimo
+    <input type="radio" name="avaliacao"> Bom
+    <input type="radio" name="avaliacao"> Regular
+    <input type="radio" name="avaliacao"> Ruim
+  </div>
+
+  <label>Serviços Utilizados: *</label>
+  <div class="opcoes">
+    <input type="checkbox" name="servicos"> Atendimento
+    <input type="checkbox" name="servicos"> Suporte
+    <input type="checkbox" name="servicos"> Treinamento
+    <input type="checkbox" name="servicos"> Consultoria
+  </div>
+
+  <input type="submit" value="Enviar">
+</form>
+
+<script>
+function validar() {
+  var nome = document.getElementById("nome").value;
+  var email = document.getElementById("email").value;
+  var telefone = document.getElementById("telefone").value;
+  var unidade = document.getElementById("unidade").value;
+  var avaliacao = document.querySelector('input[name=avaliacao]:checked');
+  var servico = document.querySelector('input[name=servicos]:checked');
+
+  if (nome == "" || email == "" || telefone == "" || unidade == "") {
+    alert("Preencha todos os campos obrigatórios.");
+    return false;
+  }
+  if (!avaliacao) {
+    alert("Escolha uma avaliação geral.");
+    return false;
+  }
+  if (!servico) {
+    alert("Marque pelo menos um serviço.");
+    return false;
+  }
+
+  alert("Pesquisa enviada com sucesso!");
+  return true;
+}
+</script>
+
+</body>
+</html>

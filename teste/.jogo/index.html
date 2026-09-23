@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Snake Game moderno desenvolvido em JavaScript">
+    <title>Neon Snake</title>
+
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="topo">
+            <div class="logo-area">
+                <span class="logo">S</span>
+
+                <div>
+                    <p class="marca">NEON SNAKE</p>
+                    <p class="subtitulo">Arcade Edition</p>
+                </div>
+            </div>
+
+            <button id="botao-tema" class="botao-icone" title="Alternar tema">
+                ◐
+            </button>
+        </header>
+
+        <section class="painel">
+
+            <div class="titulo-area">
+                <p class="categoria">Jogo clássico</p>
+                <h1>Controle a cobra.<br><span>Domine o placar.</span></h1>
+                <p class="descricao">
+                    Colete as frutas, aumente sua cobra e supere seu recorde.
+                </p>
+            </div>
+
+            <div class="placar">
+
+                <div class="placar-item">
+                    <span>PONTOS</span>
+                    <strong id="pontuacao">000</strong>
+                </div>
+
+                <div class="linha-vertical"></div>
+
+                <div class="placar-item">
+                    <span>RECORDE</span>
+                    <strong id="recorde">000</strong>
+                </div>
+
+                <div class="linha-vertical"></div>
+
+                <div class="placar-item">
+                    <span>NÍVEL</span>
+                    <strong id="nivel">01</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="area-jogo">
+
+            <div class="barra-jogo">
+                <div class="status">
+                    <span id="indicador-status"></span>
+                    <span id="texto-status">Pronto para jogar</span>
+                </div>
+
+                <span class="tecla-ajuda">P para pausar</span>
+            </div>
+
+            <div class="tabuleiro-area">
+
+                <canvas id="tela" width="600" height="600"></canvas>
+
+                <div id="tela-inicial" class="tela-modal">
+                    <div class="modal-conteudo">
+                        <div class="icone-cobra">🐍</div>
+                        <h2>Preparado?</h2>
+                        <p>Use as setas ou WASD para controlar a cobra.</p>
+                        <button id="botao-iniciar" class="botao-principal">
+                            Começar partida
+                        </button>
+                    </div>
+                </div>
+
+                <div id="tela-final" class="tela-modal escondido">
+                    <div class="modal-conteudo">
+                        <div class="icone-final">✦</div>
+                        <p class="categoria">Partida encerrada</p>
+                        <h2>Bom jogo!</h2>
+                        <p>
+                            Você marcou
+                            <strong id="pontuacao-final">0</strong>
+                            pontos.
+                        </p>
+                        <button id="botao-novamente" class="botao-principal">
+                            Jogar novamente
+                        </button>
+                    </div>
+                </div>
+
+                <div id="tela-pausa" class="tela-modal escondido">
+                    <div class="modal-conteudo">
+                        <div class="icone-final">Ⅱ</div>
+                        <h2>Jogo pausado</h2>
+                        <p>Pressione P ou clique abaixo para continuar.</p>
+                        <button id="botao-continuar" class="botao-principal">
+                            Continuar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="controles-jogo">
+
+                <button id="botao-pausar" class="botao-secundario">
+                    Pausar
+                </button>
+
+                <button id="botao-reiniciar" class="botao-secundario">
+                    Reiniciar
+                </button>
+
+            </div>
+
+            <div class="controles-mobile">
+                <button data-direcao="cima">▲</button>
+
+                <div>
+                    <button data-direcao="esquerda">◀</button>
+                    <button data-direcao="baixo">▼</button>
+                    <button data-direcao="direita">▶</button>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="rodape">
+            <p>Use estratégia. Seja rápido. Bata seu recorde.</p>
+
+            <div class="legenda">
+                <span><i class="ponto verde"></i> Cobra</span>
+                <span><i class="ponto vermelho"></i> Fruta</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="jogo.js"></script>
+
+</body>
+</html>

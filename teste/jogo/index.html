@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  <title>Meteor Guard</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="game-container">
+    <header class="hud">
+      <section class="brand">
+        <p>ORBITAL DEFENSE COMMAND</p>
+        <h1>METEOR GUARD</h1>
+      </section>
+
+      <section class="game-info">
+        <div class="info-card">
+          <span>PONTOS</span>
+          <strong id="score">0</strong>
+        </div>
+
+        <div class="info-card">
+          <span>VIDAS</span>
+          <strong id="lives">3</strong>
+        </div>
+
+        <div class="info-card">
+          <span>ONDA</span>
+          <strong id="wave">1</strong>
+        </div>
+      </section>
+    </header>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <p class="controls">
+      Mover: WASD ou Setas | Atirar: Espaço ou clique
+    </p>
+
+    <section id="startScreen" class="start-screen">
+      <div class="start-panel">
+        <p class="small-title">SISTEMA DE DEFESA PLANETÁRIA</p>
+
+        <h2 id="screenTitle">PROTEJA A ÓRBITA</h2>
+
+        <p id="screenText">
+          Controle sua nave, destrua os meteoros e proteja a zona orbital.
+        </p>
+
+        <button id="startButton" type="button">
+          INICIAR MISSÃO
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
