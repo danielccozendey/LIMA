@@ -1,0 +1,9 @@
+*{
+    box-sizing: border-box;
+}
+
+.cupom-gamer{
+    border: 4px dotted #e11d48;
+    padding: 50px 60px;
+    margin: 10px;
+}
