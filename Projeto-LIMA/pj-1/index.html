@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio pessoal de Seu Nome: projetos, habilidades e interesses.">
+  <title>Seu Nome | Portfólio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ CABEÇALHO E MENU ============ -->
+  <header class="topo">
+    <a class="logo" href="#inicio">Seu Nome</a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#interesses">Interesses</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="btn btn-imprimir" id="btn-imprimir">Imprimir / Salvar PDF</button>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO: FOTO + APRESENTAÇÃO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <p class="hero-ola">Olá, eu sou</p>
+        <h1>Seu Nome Completo</h1>
+        <p class="hero-cargo">Estudante de Desenvolvimento de Sistemas e futuro(a) desenvolvedor(a) front-end.</p>
+        <ul class="caracteristicas" aria-label="Características pessoais">
+          <li>Curioso(a)</li>
+          <li>Organizado(a)</li>
+          <li>Criativo(a)</li>
+          <li>Persistente</li>
+          <li>Trabalho em equipe</li>
+        </ul>
+        <p class="hero-acoes">
+          <a class="btn" href="#projetos">Ver meus projetos</a>
+          <a class="btn btn-contorno" href="#contato">Falar comigo</a>
+        </p>
+      </div>
+
+      <figure class="hero-foto">
+        <div class="moldura">
+          <!-- Troque "foto.svg" pelo nome da sua foto (ex.: images/minha-foto.jpg) -->
+          <img src="images/foto.svg" alt="Foto de Seu Nome" width="400" height="400">
+        </div>
+        <figcaption class="selo">Disponível para estágio</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ SOBRE MIM ============ -->
+    <section class="secao" id="sobre">
+      <h2>Sobre mim</h2>
+      <div class="texto-colunas">
+        <p>Sou estudante do curso de Desenvolvimento de Sistemas e estou em busca da minha primeira oportunidade na área de tecnologia. Descobri a programação por curiosidade e, desde então, gosto de transformar ideias em páginas e aplicações que as pessoas conseguem usar.</p>
+        <p>Durante o curso, aprendi a estruturar páginas com HTML semântico e a dar identidade visual a elas com CSS. Gosto de interfaces limpas, legíveis e que funcionem bem tanto no computador quanto no celular.</p>
+        <p>Meu objetivo é crescer como desenvolvedor front-end, aprender novas tecnologias e trabalhar em equipes que valorizam colaboração e boas práticas. Fora da tela, gosto de ler, ouvir música e assistir a filmes que me inspiram.</p>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="secao" id="projetos">
+      <h2>Projetos</h2>
+      <div class="grade-cards">
+
+        <article class="card">
+          <img src="images/projeto-1.svg" alt="Miniatura do projeto Página de Cadastro" width="480" height="300" loading="lazy">
+          <div class="card-corpo">
+            <h3>Página de Cadastro</h3>
+            <p>Formulário responsivo com validação de campos, desenvolvido como atividade do curso.</p>
+            <p class="tags"><span>HTML</span><span>CSS</span></p>
+            <p class="card-links">
+              <a href="#" target="_blank" rel="noopener">Demonstração</a>
+              <a href="#" target="_blank" rel="noopener">Repositório</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="card card-especial">
+          <img src="images/projeto-2.svg" alt="Miniatura do projeto Catálogo de Produtos" width="480" height="300" loading="lazy">
+          <div class="card-corpo">
+            <h3>Catálogo de Produtos</h3>
+            <p>Projeto destaque: vitrine com busca e filtro por preço, feita em PHP durante as aulas.</p>
+            <p class="tags"><span>PHP</span><span>HTML</span><span>CSS</span></p>
+            <p class="card-links">
+              <a href="#" target="_blank" rel="noopener">Demonstração</a>
+              <a href="#" target="_blank" rel="noopener">Repositório</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/projeto-3.svg" alt="Miniatura do projeto Landing Page" width="480" height="300" loading="lazy">
+          <div class="card-corpo">
+            <h3>Landing Page</h3>
+            <p>Página de apresentação de um serviço fictício, com foco em layout e hierarquia visual.</p>
+            <p class="tags"><span>HTML</span><span>CSS</span></p>
+            <p class="card-links">
+              <a href="#" target="_blank" rel="noopener">Demonstração</a>
+              <a href="#" target="_blank" rel="noopener">Repositório</a>
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ HABILIDADES ============ -->
+    <section class="secao" id="habilidades">
+      <h2>Habilidades</h2>
+      <ul class="habilidades">
+        <li style="--nivel: 85%"><span>HTML5</span></li>
+        <li style="--nivel: 75%"><span>CSS3</span></li>
+        <li style="--nivel: 45%"><span>JavaScript</span></li>
+        <li style="--nivel: 50%"><span>PHP</span></li>
+        <li style="--nivel: 60%"><span>Git e GitHub</span></li>
+        <li style="--nivel: 70%"><span>Comunicação e trabalho em equipe</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ INTERESSES PESSOAIS ============ -->
+    <section class="secao" id="interesses">
+      <h2>Interesses pessoais</h2>
+      <div class="lista-colunas">
+        <section>
+          <h3>Filmes e séries</h3>
+          <ul>
+            <li>Interestelar</li>
+            <li>A Origem</li>
+            <li>Divertida Mente</li>
+            <li>Dark</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Livros</h3>
+          <ul>
+            <li>O Hobbit</li>
+            <li>Código Limpo</li>
+            <li>O Pequeno Príncipe</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Músicas</h3>
+          <ul>
+            <li>MPB e bossa nova</li>
+            <li>Lo-fi para programar</li>
+            <li>Rock nacional</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Hobbies</h3>
+          <ul>
+            <li>Jogos de tabuleiro</li>
+            <li>Fotografia</li>
+            <li>Caminhadas</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO E REDES ============ -->
+    <section class="secao" id="contato">
+      <h2>Contato</h2>
+      <p class="contato-texto">Quer conversar sobre uma oportunidade ou um projeto? Escolha o canal que preferir.</p>
+      <p class="redes">
+        <a class="btn" href="https://www.linkedin.com/in/seu-usuario" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/seu-usuario" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a>
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape">
+    <p>Seu Nome Completo &middot; Desenvolvimento de Sistemas &middot; 2026</p>
+  </footer>
+
+  <script>
+    // Botão de impressão: abre a janela de impressão / salvar em PDF do navegador
+    document.getElementById('btn-imprimir').addEventListener('click', function () {
+      window.print();
+    });
+  </script>
+</body>
+</html>

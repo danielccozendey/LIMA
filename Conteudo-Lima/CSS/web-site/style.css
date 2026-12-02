@@ -20,7 +20,7 @@ body{
 
 /* Componente 1 - cabeçalho */
 .navbar{
-    display: flex;
+    display: flex;a
     justify-content: space-between;
     align-items: center;
     background-color: #0b2240;

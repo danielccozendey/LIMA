@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Cazzotti | Portfólio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a class="logo" href="#inicio">Daniel Cazzotti Cozendey</a>
+    <nav>
+      <ul class="menu">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#interesses">Interesses</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="btn btn-contorno" id="btn-imprimir">Imprimir / PDF</button>
+  </header>
+
+  <main>
+
+    <!-- HERO: foto + apresentação -->
+    <section class="hero" id="inicio">
+      <img class="foto" src="imagens/avt-1.png" alt="Foto de Daniel Cazzotti Cozendey" width="260" height="260">
+      <div class="hero-texto">
+        <h1>Daniel Cazzotti Cozendey</h1>
+        <p>Estudante de Desenvolvimento de Sistemas e futuro(a) desenvolvedor(a)</p>
+        <ul class="caracteristicas">
+          <li>Curioso(a)</li>
+          <li>Organizado(a)</li>
+          <li>Criativo(a)</li>
+          <li>Persistente</li>
+        </ul>
+        <a class="btn" href="#projetos">Ver projetos</a>
+      </div>
+    </section>
+
+    <!-- SOBRE MIM -->
+    <section class="secao" id="sobre">
+      <h2>Sobre mim</h2>
+      <div class="colunas">
+        <p>Sou estudante de Desenvolvimento de Sistemas e estou em busca da minha primeira oportunidade na área de tecnologia. Descobri a Programação pelo enteresse em computadores.</p>
+        <p>No curso, aprendi a estruturar páginas com HTML e a dar identidade visual a elas com CSS. Meu objetivo é crescer como desenvolvedor front-end e trabalhar em equipes que ajudam na cooperação do grupo .</p>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="secao" id="projetos">
+      <h2>Projetos</h2>
+      <div class="cards">
+
+        <article class="card">
+          <img src="imagens/projeto-1.svg" alt="Miniatura do projeto Página de Cadastro">
+          <div class="card-corpo">
+            <h3>Página de Cadastro</h3>
+            <p>Formulário responsivo feito como atividade do curso.</p>
+            <p class="tecnologias">HTML, CSS</p>
+            <a href="#" target="_blank">Ver projeto</a>
+          </div>
+        </article>
+
+        <article class="card card-especial">
+          <img src="imagens/projeto-2.svg" alt="Miniatura do projeto Catálogo de Produtos">
+          <div class="card-corpo">
+            <h3>Catálogo de Produtos</h3>
+            <p>Projeto destaque: busca com filtro de preço.</p>
+            <p class="tecnologias">PHP, HTML, CSS</p>
+            <a href="#" target="_blank">Ver projeto</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="imagens/projeto-3.svg" alt="Miniatura do projeto Landing Page">
+          <div class="card-corpo">
+            <h3>Landing Page</h3>
+            <p>Página de apresentação de um serviço fictício.</p>
+            <p class="tecnologias">HTML, CSS</p>
+            <a href="#" target="_blank">Ver projeto</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="secao" id="habilidades">
+      <h2>Habilidades</h2>
+      <ul class="habilidades">
+        <li>HTML5</li>
+        <li>CSS</li>
+        <li>JavaScript básico</li>
+        <li>PHP básico</li>
+        <li>Trabalho em equipe</li>
+      </ul>
+    </section>
+
+    <!-- INTERESSES -->
+    <section class="secao" id="interesses">
+      <h2>Interesses pessoais</h2>
+      <div class="colunas">
+        <h3></h3>
+        <ul>
+          <li></li>
+          <li></li>
+        </ul>
+        <h3>Hobbies</h3>
+        <ul>
+          <li>Viajar</li>
+          <li>Biscicleta</li>
+          <li>Video Game</li>
+        </ul>
+        <h3>Músicas</h3>
+        <ul>
+          <li>Pagode</li>
+          <li>Funk</li>
+          <li>Sertanejo</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="secao" id="contato">
+      <h2>Contato</h2>
+      <p>Vamos conversar? Escolha um para entrer em contato:</p>
+      <p class="redes">
+        <a class="btn" href="https://www.linkedin.com/in/daniel-cozendey" target="_blank">LinkedIn</a>
+        <a class="btn" href="https://github.com/danielccozendey" target="_blank">GitHub</a>
+        <a class="btn" href="daniel.cozendey@edu.senai.br" target="_blank">E-mail</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>Daniel Cazzotti Cozendey | Desenvolvimento de Sistemas 💻 |2️⃣0️⃣2️⃣6️⃣</p>
+  </footer>
+
+  <script>
+    // Botão de impressão
+    document.getElementById("btn-imprimir").onclick = function () {
+      window.print();
+    };
+  </script>
+</body>
+</html>

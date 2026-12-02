@@ -1,0 +1,716 @@
+/* ==========================================================
+   PORTFÓLIO PESSOAL | style.css
+   Projeto Integrador Final | Desenvolvimento de Sistemas
+   ----------------------------------------------------------
+   Índice
+   1. Fontes personalizadas (@font-face)
+   2. Variáveis e cores
+   3. Base e seletores de elemento
+   4. Cabeçalho e menu (transition)
+   5. Botões (gradiente, transform, transition)
+   6. Hero (múltiplos backgrounds, gradiente, animation)
+   7. Seções, colunas (CSS Columns)
+   8. Cards de projeto (border-image, transform, transition)
+   9. Habilidades
+  10. Interesses
+  11. Contato e rodapé (gradiente)
+  12. Responsividade
+  13. Estilo para impressão (@media print e @page)
+   ========================================================== */
+
+
+/* ==========================================================
+   1. FONTES PERSONALIZADAS
+   O navegador tenta primeiro a fonte instalada (local) e depois
+   o arquivo da pasta fonts/. Para usar fontes próprias, coloque
+   os arquivos .woff2 em fonts/ com os nomes abaixo.
+   ========================================================== */
+@font-face {
+  font-family: "Fonte Titulo";
+  src: local("Fredoka"),
+       local("Fredoka One"),
+       url("../fonts/titulo.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fonte Texto";
+  src: local("Nunito"),
+       local("Segoe UI"),
+       url("../fonts/texto.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+
+/* ==========================================================
+   2. VARIÁVEIS E CORES
+   Paleta: azul-noite, cobalto, sol, névoa e rosa.
+   Formatos usados: hexadecimal, rgb(), rgba() e currentColor.
+   ========================================================== */
+:root {
+  /* Hexadecimal */
+  --noite:   #0F1B4D;
+  --cobalto: #1F3FBF;
+  --sol:     #FFC93C;
+  --nevoa:   #EEF2FF;
+  --rosa:    #FF5C8A;
+  --texto:   #1B2142;
+
+  /* RGB e RGBA */
+  --sombra:       rgba(15, 27, 77, 0.18);
+  --vidro:        rgba(15, 27, 77, 0.92);
+  --branco-suave: rgb(255, 255, 255);
+
+  --raio: 14px;
+  --largura: 1080px;
+}
+
+
+/* ==========================================================
+   3. BASE E SELETORES DE ELEMENTO
+   ========================================================== */
+*,
+*::before,
+*::after {            /* seletor agrupado + pseudo-elementos */
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Fonte Texto", "Segoe UI", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--texto);
+  background-color: var(--nevoa);
+}
+
+/* Seletor agrupado: todos os títulos compartilham a mesma fonte */
+h1, h2, h3 {
+  font-family: "Fonte Titulo", "Trebuchet MS", sans-serif;
+  line-height: 1.15;
+  color: var(--noite);
+  margin: 0 0 0.6em;
+}
+
+h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+h3 { font-size: 1.25rem; }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--cobalto); }
+
+/* Foco visível para navegação por teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 3px;
+}
+
+/* ID: o menu usa âncoras; este espaço evita que o título
+   fique escondido atrás do cabeçalho fixo */
+#sobre, #projetos, #habilidades, #interesses, #contato {
+  scroll-margin-top: 90px;
+}
+
+
+/* ==========================================================
+   4. CABEÇALHO E MENU
+   ========================================================== */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  background-color: var(--vidro);
+  color: var(--branco-suave);
+}
+
+.logo {
+  font-family: "Fonte Titulo", "Trebuchet MS", sans-serif;
+  font-size: 1.35rem;
+  color: var(--sol);
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+/* Seletor avançado: combinador de irmão adjacente */
+.menu li + li { position: relative; }
+
+.menu a {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: var(--branco-suave);
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+/* Linha animada sob o link: usa transform (scale) e transition */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background-color: currentColor;      /* currentColor */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  color: var(--sol);
+  transform: translateY(-2px);
+}
+
+.menu a:hover::after,
+.menu a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+
+/* ==========================================================
+   5. BOTÕES
+   ========================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--noite);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--noite);
+  text-decoration: none;
+  cursor: pointer;
+  /* Gradiente 1: botão */
+  background-image: linear-gradient(135deg, var(--sol), #FFA928);
+  box-shadow: 0 4px 0 var(--noite);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-3px) scale(1.04);   /* translate + scale */
+  box-shadow: 0 7px 0 var(--noite);
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--noite);
+}
+
+/* Botão com contorno: a borda herda a cor do texto (currentColor) */
+.btn-contorno,
+.btn-imprimir {
+  background-image: none;
+  background-color: transparent;
+  color: var(--branco-suave);
+  border-color: currentColor;
+  box-shadow: none;
+}
+
+.btn-contorno:hover,
+.btn-imprimir:hover {
+  color: var(--sol);
+  box-shadow: none;
+}
+
+.btn-imprimir { padding: 0.5rem 1.1rem; font-size: 0.95rem; }
+
+
+/* ==========================================================
+   6. HERO
+   ========================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 2rem 3rem;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 6vw, 5rem);
+  color: var(--branco-suave);
+
+  /* Múltiplos backgrounds (3 camadas) + Gradiente 2: banner
+     1) brilho amarelo   2) listras diagonais   3) degradê base */
+  background:
+    radial-gradient(circle at 85% 25%, rgba(255, 201, 60, 0.35), transparent 45%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 16px),
+    linear-gradient(135deg, var(--noite) 0%, var(--cobalto) 100%);
+}
+
+.hero-texto { max-width: 38rem; }
+
+.hero-ola {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+  color: var(--sol);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  color: var(--branco-suave);
+}
+
+.hero-cargo {
+  margin: 0 0 1.25rem;
+  font-size: 1.2rem;
+  max-width: 34rem;
+}
+
+/* Características pessoais em forma de etiquetas */
+.caracteristicas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.caracteristicas li {
+  padding: 0.3rem 0.9rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--sol);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+}
+
+/* Foto de perfil */
+.hero-foto {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 360px);
+}
+
+.moldura {
+  position: relative;
+  animation: flutuar 5s ease-in-out infinite;   /* Animation */
+}
+
+/* Retângulo colorido atrás da foto, girado para dar movimento */
+.moldura::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raio);
+  background-image: linear-gradient(135deg, var(--sol), var(--rosa));
+  transform: rotate(-6deg) scale(1.02);        /* rotate + scale */
+  transition: transform 0.4s ease;
+}
+
+.hero-foto:hover .moldura::before {
+  transform: rotate(4deg) scale(1.05);
+}
+
+.moldura img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 5px solid var(--branco-suave);
+  border-radius: var(--raio);
+  box-shadow: 0 18px 30px var(--sombra);
+}
+
+.selo {
+  position: absolute;
+  left: -0.75rem;
+  bottom: 1.25rem;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  background-color: var(--sol);
+  color: var(--noite);
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 12px var(--sombra);
+  transform: rotate(-5deg);
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+
+/* ==========================================================
+   7. SEÇÕES E COLUNAS
+   ========================================================== */
+.secao {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem);
+}
+
+/* Sublinhado decorativo dos títulos de seção */
+.secao > h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 6px;
+  margin-top: 0.4rem;
+  border-radius: 3px;
+  background-color: var(--sol);
+}
+
+/* CSS Columns: biografia em duas colunas */
+.texto-colunas {
+  column-count: 2;
+  column-gap: 3rem;
+  column-rule: 2px solid rgba(31, 63, 191, 0.2);
+}
+
+.texto-colunas p {
+  margin: 0 0 1rem;
+  break-inside: avoid;
+}
+
+
+/* ==========================================================
+   8. CARDS DE PROJETO
+   ========================================================== */
+.grade-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.75rem;
+}
+
+.card {
+  overflow: hidden;
+  border-radius: var(--raio);
+  background-color: var(--branco-suave);
+  box-shadow: 0 8px 20px var(--sombra);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 18px 30px var(--sombra);
+}
+
+/* Seletor avançado: pseudo-classe estrutural.
+   Cards 1, 4, 7... inclinam um pouco ao passar o mouse */
+.grade-cards > .card:nth-child(3n + 1):hover {
+  transform: translateY(-8px) scale(1.02) rotate(-1deg);
+}
+
+.card-corpo { padding: 1.25rem 1.4rem 1.5rem; }
+.card-corpo p { margin: 0 0 0.8rem; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tags span {
+  padding: 0.1rem 0.7rem;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cobalto);
+}
+
+.card-links {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 0 !important;
+  font-weight: 700;
+}
+
+/* Seletor avançado: atributo. Links externos recebem sublinhado ondulado */
+.card-links a[target="_blank"] {
+  text-decoration-style: wavy;
+  text-decoration-color: var(--rosa);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.card-links a[target="_blank"]:hover { color: var(--rosa); }
+
+/* Card especial com border-image */
+.card-especial {
+  border: 6px solid transparent;
+  border-image: linear-gradient(135deg, var(--sol), var(--rosa), var(--cobalto)) 1;
+  border-radius: 0;           /* border-image ignora cantos arredondados */
+}
+
+
+/* ==========================================================
+   9. HABILIDADES
+   ========================================================== */
+.habilidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.habilidades li {
+  position: relative;
+  padding-bottom: 1.1rem;
+  font-weight: 700;
+}
+
+/* Trilho da barra */
+.habilidades li::before,
+.habilidades li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 10px;
+  border-radius: 5px;
+}
+
+.habilidades li::before {
+  width: 100%;
+  background-color: rgba(31, 63, 191, 0.15);
+}
+
+/* Preenchimento: largura vem da variável --nivel definida no HTML */
+.habilidades li::after {
+  width: var(--nivel);
+  background-image: linear-gradient(90deg, var(--cobalto), var(--rosa));
+}
+
+
+/* ==========================================================
+   10. INTERESSES PESSOAIS
+   ========================================================== */
+.lista-colunas {
+  column-count: 2;
+  column-gap: 3rem;
+}
+
+.lista-colunas section {
+  margin-bottom: 1.5rem;
+  break-inside: avoid;
+}
+
+.lista-colunas h3 { color: var(--cobalto); }
+
+.lista-colunas li {
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  position: relative;
+}
+
+.lista-colunas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--sol);
+  transition: transform 0.2s ease;
+}
+
+.lista-colunas li:hover::before { transform: scale(1.8); }
+
+
+/* ==========================================================
+   11. CONTATO E RODAPÉ
+   ========================================================== */
+.contato-texto { max-width: 36rem; }
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+}
+
+.rodape {
+  padding: 1.75rem 1rem;
+  text-align: center;
+  color: var(--branco-suave);
+  /* Gradiente 3: rodapé */
+  background-image: linear-gradient(90deg, var(--noite), var(--cobalto));
+}
+
+.rodape p { margin: 0; }
+
+
+/* ==========================================================
+   12. RESPONSIVIDADE
+   ========================================================== */
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  /* A foto aparece primeiro no celular */
+  .hero-foto {
+    order: -1;
+    width: min(70%, 280px);
+  }
+
+  .texto-colunas,
+  .lista-colunas {
+    column-count: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .topo { justify-content: center; }
+  .menu { justify-content: center; }
+  .selo { left: 0; }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .moldura { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+
+/* ==========================================================
+   13. ESTILO PARA IMPRESSÃO (Paged Media)
+   ========================================================== */
+@page {
+  size: A4 portrait;
+  margin: 15mm 15mm 18mm;
+}
+
+@media print {
+
+  /* Cores e textos: fundo branco e texto preto para facilitar a leitura */
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  h1, h2, h3 { color: #000; }
+
+  /* Oculta menu, botões e elementos decorativos */
+  .topo,
+  .btn,
+  .hero-acoes,
+  .selo,
+  .moldura::before,
+  .secao > h2::after,
+  .habilidades li::before {
+    display: none !important;
+  }
+
+  /* Remove animações, transições e efeitos */
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  .hero {
+    display: block;
+    padding: 0 0 10mm;
+    background: none;
+    color: #000;
+    border-bottom: 1px solid #000;
+  }
+
+  .hero h1 { color: #000; font-size: 26pt; }
+  .hero-ola { color: #000; }
+
+  .hero-foto {
+    float: right;
+    width: 38mm;
+    margin: 0 0 4mm 8mm;
+  }
+
+  .moldura img {
+    border: 1px solid #000;
+    border-radius: 0;
+  }
+
+  .caracteristicas li {
+    color: #000;
+    background: none;
+    border: 1px solid #000;
+  }
+
+  .secao {
+    padding: 8mm 0 0;
+    max-width: none;
+  }
+
+  /* Evita quebrar cards no meio da página */
+  .card,
+  .lista-colunas section,
+  .habilidades li {
+    break-inside: avoid;
+  }
+
+  .grade-cards {
+    display: block;
+  }
+
+  .card {
+    margin-bottom: 5mm;
+    border: 1px solid #000;
+    border-radius: 0;
+  }
+
+  .card-especial {
+    border: 2px solid #000;
+    border-image: none;
+  }
+
+  .card img { display: none; }          /* economiza tinta */
+
+  .tags span { color: #000; }
+
+  /* Barras de habilidade em preto e branco */
+  .habilidades li::after {
+    background-image: none;
+    background-color: #000;
+  }
+
+  /* Mostra o endereço dos links externos no papel */
+  a { color: #000; text-decoration: none; }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    word-break: break-all;
+  }
+
+  .rodape {
+    margin-top: 8mm;
+    background: none;
+    color: #000;
+    border-top: 1px solid #000;
+  }
+}
