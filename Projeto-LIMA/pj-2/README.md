@@ -66,13 +66,13 @@ Troque o avatar, os textos, os projetos e os links no `index.html`. Se quiser um
 
 
 
+## Respostas :
 
-respostas --
 
-1-Mais útil: transition com transform, que deram vida a menu, botões e cards sem JavaScript.
+ 1- Recurso mais útil: na minha vista foi as variáveis de cor. Guardei o azul, o amarelo e o fundo num só lugar e usei em todo o código
 
-2-Maior dificuldade: a impressão, que saía com menu, botões e cards cortados. Resolvi com @media print, break-inside: avoid e @page.
+ 2- Maior dificuldade: a impressão. Quando eu imprimia, saíam  o menu, os botões e os fundos coloridos, e os cards ficavam cortados no meio.
 
-3-Contribuição do CSS: as cores, os gradientes e a fonte criaram a identidade, e o menu com hover e o layout responsivo facilitaram a navegação.
+ 3- Contribuição do CSS: as cores, os degradês e a fonte deram a cara do site fazendo o site ficar apresentavel. 
 
-4-Ajuda do portfólio: reúne meus projetos, habilidades e redes em um só lugar para recrutadores me conhecerem rápido.
+ 4- Ajuda do portfólio: ele mostra meus projetos, minhas habilidades e minhas redes fazendo a pessoa conhecer um pouco sobre mim.
