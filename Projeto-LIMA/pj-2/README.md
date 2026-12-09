@@ -61,3 +61,18 @@ O recurso mais útil foi **transition + transform**, que dá vida à interface c
 ## Como personalizar
 
 Troque o avatar, os textos, os projetos e os links no `index.html`. Se quiser uma fonte própria, coloque `minhafonte.woff2` em `fonts/`.
+
+
+
+
+
+
+respostas --
+
+1-Mais útil: transition com transform, que deram vida a menu, botões e cards sem JavaScript.
+
+2-Maior dificuldade: a impressão, que saía com menu, botões e cards cortados. Resolvi com @media print, break-inside: avoid e @page.
+
+3-Contribuição do CSS: as cores, os gradientes e a fonte criaram a identidade, e o menu com hover e o layout responsivo facilitaram a navegação.
+
+4-Ajuda do portfólio: reúne meus projetos, habilidades e redes em um só lugar para recrutadores me conhecerem rápido.
