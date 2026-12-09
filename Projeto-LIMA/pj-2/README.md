@@ -69,7 +69,7 @@ Troque o avatar, os textos, os projetos e os links no `index.html`. Se quiser um
 ## Respostas :
 
 
- 1- Recurso mais útil: na minha vista foi as variáveis de cor. Guardei o azul, o amarelo e o fundo num só lugar e usei em todo o código
+ 1- Recurso mais útil: na minha vista foi border-color e background-color variáveis de cor. Guardei o azul, o amarelo e o fundo num só lugar e usei em todo o código
 
  2- Maior dificuldade: a impressão. Quando eu imprimia, saíam  o menu, os botões e os fundos coloridos, e os cards ficavam cortados no meio.
 
